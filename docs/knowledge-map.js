@@ -1200,7 +1200,7 @@ const KNOWLEDGE_PATH = [
       },
       {
         "name": "循环和图形",
-        "question": "904",
+        "question": "905",
         "steps": [
           {
             "label": "确定范围",
@@ -1242,7 +1242,7 @@ const KNOWLEDGE_PATH = [
       },
       {
         "name": "函数内外的变量和递归",
-        "question": "18",
+        "question": "16",
         "steps": [
           {
             "label": "找名字的范围",
@@ -1302,7 +1302,7 @@ const KNOWLEDGE_PATH = [
       },
       {
         "name": "异常和报错",
-        "question": "120",
+        "question": "119",
         "steps": [
           {
             "label": "找可能失败的操作",
