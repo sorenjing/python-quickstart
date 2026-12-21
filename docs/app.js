@@ -19,6 +19,10 @@ const courseModules = [
     example: {
       code: 'name = input()\nage = int(input())\nprint("{} 明年 {} 岁".format(name, age + 1))',
       input: "小林\n18",
+      explanation: [
+        "input() 读入的内容是字符串；int() 把年龄转换成整数，才能进行加法。",
+        "age + 1 先算出下一年的年龄，format() 再把姓名和年龄放入两个占位符。",
+      ],
       output: "小林 明年 19 岁",
     },
     additionalExamples: [
@@ -52,6 +56,11 @@ const courseModules = [
     ],
     example: {
       code: "a, b = 10, 3\nprint(a / b)\nprint(a // b, a % b)\nprint(2 + 3 * 4)",
+      explanation: [
+        "第一行同时给 a 和 b 赋值，分别是 10 和 3。",
+        "/ 得到带小数的普通除法结果；// 得到商的整数部分，% 得到余数。",
+        "乘法优先于加法，所以最后一行先算 3 * 4，再加 2。",
+      ],
       output: "3.3333333333333335\n3 1\n14",
     },
     additionalExamples: [
@@ -100,6 +109,10 @@ const courseModules = [
     ],
     example: {
       code: 'score = 85\nif not 0 <= score <= 100:\n    print("无效")\nelif score >= 60:\n    print("及格")\nelse:\n    print("不及格")',
+      explanation: [
+        "先检查分数是否落在 0 到 100 之间；85 在范围内，因此不会输出“无效”。",
+        "程序继续判断 score >= 60，条件成立后输出“及格”，后面的 else 不再执行。",
+      ],
       output: "及格",
     },
     additionalExamples: [
@@ -140,6 +153,10 @@ const courseModules = [
     ],
     example: {
       code: "total = 0\nfor number in range(1, 4):\n    total += number\nprint(total)",
+      explanation: [
+        "range(1, 4) 依次产生 1、2、3，不包含结束值 4。",
+        "每轮把当前 number 加到 total，三轮后 total 为 6。",
+      ],
       output: "6",
     },
     additionalExamples: [
@@ -197,6 +214,11 @@ const courseModules = [
     ],
     example: {
       code: 'word = "Python"\nvalues = [3, 1, 2]\nprint(word[0], word[1:4])\nprint(sorted(values), values)\nvalues.append(4)\nprint(values)',
+      explanation: [
+        "索引从 0 开始，所以 word[0] 是 P；切片 word[1:4] 取索引 1、2、3。",
+        "sorted(values) 返回排序后的新列表，原来的 values 仍是 [3, 1, 2]。",
+        "append(4) 会修改原列表，因此最后一次打印包含新加入的 4。",
+      ],
       output: "P yth\n[1, 2, 3] [3, 1, 2]\n[3, 1, 2, 4]",
     },
     additionalExamples: [
@@ -248,6 +270,10 @@ const courseModules = [
     ],
     example: {
       code: 'counts = {}\nfor letter in "aba":\n    counts[letter] = counts.get(letter, 0) + 1\nprint(counts["a"], counts["b"])',
+      explanation: [
+        "循环依次读取 a、b、a；第一次遇到某个字母时，get() 用 0 作为初始计数。",
+        "每次出现都把该字母的计数加 1，因此 a 出现两次、b 出现一次。",
+      ],
       output: "2 1",
     },
     additionalExamples: [
@@ -286,6 +312,11 @@ const courseModules = [
     ],
     example: {
       code: "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(5))",
+      explanation: [
+        "n <= 1 是递归的停止条件；factorial(1) 返回 1。",
+        "factorial(5) 依次调用更小的数字，最后计算 5 * 4 * 3 * 2 * 1。",
+        "return 把计算结果交回上一层调用，最外层 print() 再显示结果。",
+      ],
       output: "120",
     },
     additionalExamples: [
@@ -328,6 +359,10 @@ const courseModules = [
     ],
     example: {
       code: 'try:\n    number = int("12")\nexcept ValueError:\n    print("输入无效")\nelse:\n    print(number)',
+      explanation: [
+        "try 中的 int(\"12\") 可以成功转换，所以 except 分支不会执行。",
+        "没有发生异常时会执行 else，打印转换后的整数 12。",
+      ],
       output: "12",
     },
     additionalExamples: [
@@ -379,11 +414,17 @@ const state = {
   moduleId: null,
 };
 const STORAGE_KEY = "python-quickstart.answers.v1";
+const COURSE_PROGRESS_KEY = "python-quickstart.course-progress.v1";
 const storage = {
   available: true,
   notice: "",
 };
 const answers = new Map();
+const completedModules = new Set();
+const courseStorage = {
+  available: true,
+  notice: "",
+};
 const overview = document.querySelector("#overview");
 const viewButtons = [...document.querySelectorAll("[data-view]")];
 const courseView = document.querySelector("#course-view");
@@ -398,6 +439,7 @@ const progressText = document.querySelector("#progress-text");
 const jumpForm = document.querySelector("#jump");
 const numberInput = document.querySelector("#number");
 const statusMessage = document.querySelector("#status");
+const courseProgressStatus = document.querySelector("#course-progress-status");
 const questionList = document.querySelector("#question-list");
 const clearProgressButton = document.querySelector("#clear-progress");
 
@@ -473,20 +515,73 @@ function saveAnswers() {
   }
 }
 
+function updateCourseProgressNotice() {
+  courseProgressStatus.textContent = courseStorage.notice;
+  courseProgressStatus.classList.toggle("warning", Boolean(courseStorage.notice));
+}
+
+function loadCompletedModules() {
+  try {
+    const raw = window.localStorage.getItem(COURSE_PROGRESS_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    const moduleIds = new Set(courseModules.map(module => module.id));
+    if (
+      saved.version !== 1 ||
+      !Array.isArray(saved.completed) ||
+      saved.completed.some(id => typeof id !== "string" || !moduleIds.has(id))
+    ) {
+      throw new TypeError("Unexpected local course progress format.");
+    }
+    saved.completed.forEach(id => completedModules.add(id));
+  } catch (error) {
+    completedModules.clear();
+    courseStorage.available = false;
+    courseStorage.notice = "无法读取课程进度；本次学习仍可继续，但完成状态不会保留。";
+    console.error("Could not load saved Python course progress.", error);
+  }
+}
+
+function saveCompletedModules() {
+  if (!courseStorage.available) {
+    courseStorage.notice = "课程完成状态仅在当前页面暂存，刷新后可能丢失。";
+    updateCourseProgressNotice();
+    return;
+  }
+  try {
+    window.localStorage.setItem(COURSE_PROGRESS_KEY, JSON.stringify({
+      version: 1,
+      completed: [...completedModules],
+    }));
+    courseStorage.notice = "";
+  } catch (error) {
+    courseStorage.available = false;
+    courseStorage.notice = "无法保存课程进度；完成状态仅在当前页面暂存。";
+    console.error("Could not save Python course progress.", error);
+  }
+  updateCourseProgressNotice();
+}
+
 function clearSavedAnswers() {
-  if (!window.confirm("确定清空此浏览器保存的答题进度和错题记录吗？")) return;
+  if (!window.confirm("确定清空此浏览器保存的答题记录、错题记录和课程学习进度吗？")) return;
   try {
     window.localStorage.removeItem(STORAGE_KEY);
+    window.localStorage.removeItem(COURSE_PROGRESS_KEY);
   } catch (error) {
     storage.available = false;
-    storage.notice = "无法清空本地记录，请检查浏览器的站点存储权限。";
+    storage.notice = "无法完整清空本地记录，请检查浏览器的站点存储权限。";
     console.error("Could not clear saved Python quiz progress.", error);
     showStorageNotice();
     return;
   }
   answers.clear();
+  completedModules.clear();
   storage.available = true;
-  storage.notice = "已清空此浏览器保存的答题进度。";
+  courseStorage.available = true;
+  storage.notice = "已清空此浏览器保存的答题和课程学习进度。";
+  courseStorage.notice = "";
+  updateCourseProgressNotice();
+  renderCourse();
   render();
 }
 
@@ -791,21 +886,51 @@ function openProgramPractice() {
 function renderCourseMap() {
   const root = makeElement("div", "map-root", "Python 期末考纲");
   const grid = makeElement("div", "module-grid");
+  const completedCount = completedModules.size;
+  const nextModule = courseModules.find(module => !completedModules.has(module.id));
+  const progressSummary = makeElement("section", "course-progress");
+  const progressCopy = makeElement("div", "course-progress-copy");
+  progressCopy.append(
+    makeElement("strong", "", `学习进度：${completedCount} / ${courseModules.length} 章`),
+    makeElement("p", "", "按章节顺序推进；每章完成知识点、示例和练习后，再继续下一章。"),
+  );
+  const progressBar = document.createElement("progress");
+  progressBar.max = courseModules.length;
+  progressBar.value = completedCount;
+  progressBar.setAttribute("aria-label", "课程完成进度");
+  const continueButton = makeElement(
+    "button",
+    "primary course-continue",
+    nextModule ? `从第 ${String(courseModules.indexOf(nextModule) + 1).padStart(2, "0")} 章继续：${nextModule.title}` : "8 章已完成，可选择任一章节复习",
+  );
+  continueButton.type = "button";
+  if (nextModule) continueButton.addEventListener("click", () => openModule(nextModule));
+  else continueButton.disabled = true;
+  progressSummary.append(progressCopy, progressBar, continueButton);
+  updateCourseProgressNotice();
+
+  const nextModuleId = nextModule?.id;
   courseModules.forEach((module, index) => {
     const choiceCount = questionsForModule(module).length;
     const programCount = programQuestionsForModule(module).length;
     const card = makeElement("button", "module-card");
     card.type = "button";
+    const status = completedModules.has(module.id)
+      ? "已完成"
+      : module.id === nextModuleId
+        ? "建议下一章"
+        : "待学习";
     card.append(
       makeElement("span", "module-index", `MODULE ${String(index + 1).padStart(2, "0")}`),
       makeElement("strong", "", module.title),
       makeElement("p", "", module.summary),
       makeElement("span", "module-count", `${module.topics.length} 个选择题考点 · ${choiceCount} 道选择题 · ${programCount} 道程序题`),
+      makeElement("span", `module-status${completedModules.has(module.id) ? " is-complete" : ""}`, status),
     );
     card.addEventListener("click", () => openModule(module));
     grid.append(card);
   });
-  courseMap.replaceChildren(root, grid);
+  courseMap.replaceChildren(progressSummary, root, grid);
 }
 
 function createLessonSection(title, content) {
@@ -822,6 +947,12 @@ function appendLessonExample(container, example, title) {
   }
   container.append(makeElement("p", "example-caption", "示例代码"));
   container.append(makeElement("pre", "lesson-code", example.code));
+  if (example.explanation?.length) {
+    container.append(makeElement("p", "example-caption", "逐步理解"));
+    const explanation = makeElement("ol", "example-explanation");
+    for (const step of example.explanation) explanation.append(makeElement("li", "", step));
+    container.append(explanation);
+  }
   container.append(makeElement("p", "example-caption", "结果"));
   container.append(makeElement("pre", "example-output", example.output));
 }
@@ -837,6 +968,36 @@ function renderLesson() {
   const relatedQuestions = questionsForModule(module);
   const relatedPrograms = programQuestionsForModule(module);
   const lesson = [];
+  const layout = makeElement("div", "lesson-layout");
+  const sidebar = makeElement("aside", "lesson-sidebar");
+  const sidebarProgress = document.createElement("progress");
+  sidebarProgress.max = courseModules.length;
+  sidebarProgress.value = completedModules.size;
+  sidebarProgress.setAttribute("aria-label", "课程完成进度");
+  sidebar.append(
+    makeElement("p", "lesson-sidebar-title", "按顺序学习"),
+    makeElement("p", "lesson-sidebar-progress", `${completedModules.size} / ${courseModules.length} 章完成`),
+    sidebarProgress,
+  );
+  const sidebarNav = makeElement("nav", "lesson-sidebar-nav");
+  sidebarNav.setAttribute("aria-label", "课程章节");
+  courseModules.forEach((item, index) => {
+    const step = makeElement("button", "lesson-step");
+    step.type = "button";
+    if (item.id === module.id) {
+      step.setAttribute("aria-current", "step");
+    } else {
+      step.addEventListener("click", () => openModule(item));
+    }
+    step.append(
+      makeElement("span", "lesson-step-number", String(index + 1).padStart(2, "0")),
+      makeElement("span", "lesson-step-title", item.title),
+      makeElement("span", `lesson-step-status${completedModules.has(item.id) ? " is-complete" : ""}`, completedModules.has(item.id) ? "完成" : "未完成"),
+    );
+    sidebarNav.append(step);
+  });
+  sidebar.append(sidebarNav);
+  const content = makeElement("div", "lesson-content");
 
   const back = makeElement("button", "lesson-back", "返回考点地图");
   back.type = "button";
@@ -852,6 +1013,7 @@ function renderLesson() {
     makeElement("p", "eyebrow", `MODULE ${String(moduleIndex + 1).padStart(2, "0")} / ${courseModules.length}`),
     makeElement("h2", "", module.title),
     makeElement("p", "", module.objective),
+    makeElement("p", "lesson-study-method", "学习顺序：先读要点，再推演示例，接着完成选择题和程序题，最后标记本章完成。"),
   );
   lesson.push(heading);
 
@@ -896,7 +1058,17 @@ function renderLesson() {
   const allPrograms = makeElement("button", "", "打开完整程序题库");
   allPrograms.type = "button";
   allPrograms.addEventListener("click", openProgramPractice);
-  actions.append(practice, programs, allPrograms);
+  const isComplete = completedModules.has(module.id);
+  const completionButton = makeElement("button", "course-complete", isComplete ? "取消本章完成" : "我已完成本章学习");
+  completionButton.type = "button";
+  completionButton.setAttribute("aria-pressed", String(isComplete));
+  completionButton.addEventListener("click", () => {
+    if (completedModules.has(module.id)) completedModules.delete(module.id);
+    else completedModules.add(module.id);
+    saveCompletedModules();
+    renderCourse();
+  });
+  actions.append(practice, programs, allPrograms, completionButton);
   lesson.push(actions);
 
   const navigation = makeElement("div", "lesson-actions chapter-navigation");
@@ -913,7 +1085,9 @@ function renderLesson() {
     navigation.append(next);
   }
   lesson.push(navigation);
-  lessonPage.replaceChildren(...lesson);
+  content.replaceChildren(...lesson);
+  layout.append(sidebar, content);
+  lessonPage.replaceChildren(layout);
 }
 
 function renderCourse() {
@@ -1103,6 +1277,7 @@ jumpForm.addEventListener("submit", event => {
 clearProgressButton.addEventListener("click", clearSavedAnswers);
 
 loadSavedAnswers();
+loadCompletedModules();
 populateOverview();
 renderCourse();
 updateProgress();
