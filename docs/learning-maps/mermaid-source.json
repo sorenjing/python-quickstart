@@ -1,0 +1,20 @@
+{
+  "first-lines": "flowchart TD\n  a[\"键盘输入\"]\n  b[\"直接写文字\"]\n  c[\"给值起名字\"]\n  d[\"使用这个值\"]\n  a -->|input| c\n  b -->|引号| c\n  c -->|print| d",
+  "numbers": "flowchart TD\n  a[\"整数 / 小数 / 复数\"]\n  b[\"运算符\"]\n  c[\"算出的数值\"]\n  d[\"输出格式\"]\n  a -->|作为输入| b\n  b -->|按优先级| c\n  c -->|需要几位小数| d",
+  "strings": "flowchart TD\n  a[\"有顺序的字符\"]\n  b[\"按位置取值\"]\n  c[\"按分隔符拆分\"]\n  d[\"一个字符或一段\"]\n  e[\"多段文字\"]\n  a --> b\n  a --> c\n  b -->|下标或切片| d\n  c -->|split| e",
+  "collections": "flowchart TD\n  a[\"存一组值\"]\n  b[\"按位置读取\"]\n  c[\"按内容处理\"]\n  d[\"列表 / 元组\"]\n  e[\"集合去重\"]\n  f[\"字典按键查\"]\n  a --> b\n  a --> c\n  b --> d\n  c --> e\n  c --> f",
+  "branches": "flowchart TD\n  a[\"比较两个值\"]\n  b[\"条件成立吗？\"]\n  c[\"执行 if 里的代码\"]\n  d[\"执行 else 里的代码\"]\n  a --> b\n  b -->|真| c\n  b -->|假| d",
+  "loops": "flowchart TD\n  a[\"要重复做的事\"]\n  b[\"从一组数据取值\"]\n  c[\"先检查条件\"]\n  d[\"执行这一轮\"]\n  a -->|for| b\n  a -->|while| c\n  b --> d\n  c -->|条件为真| d",
+  "functions": "flowchart TD\n  a[\"定义一段可复用的代码\"]\n  b[\"调用时交入参数\"]\n  c[\"执行函数体\"]\n  d[\"把结果交回调用处\"]\n  a --> b\n  b --> c\n  c -->|return| d",
+  "scope-recursion": "flowchart TD\n  a[\"调用函数\"]\n  b[\"这次调用自己的参数\"]\n  c[\"直接给出结果\"]\n  d[\"用更小的值再调用\"]\n  a --> b\n  b -->|满足停止条件| c\n  b -->|还需要递归| d\n  d -.-> a",
+  "modules": "flowchart TD\n  a[\"现成工具组成模块\"]\n  b[\"导入 random\"]\n  c[\"调用其中的函数\"]\n  d[\"拿到一个随机值\"]\n  a --> b\n  b -->|模块名 + 函数名| c\n  c --> d",
+  "exceptions": "flowchart TD\n  a[\"try 中执行操作\"]\n  b[\"继续往下执行\"]\n  c[\"匹配的 except\"]\n  a -->|成功| b\n  a -->|发生异常| c\n  c --> b",
+  "file-data": "flowchart TD\n  a[\"路径和打开模式\"]\n  b[\"打开并读取文件\"]\n  c[\"得到一行文字\"]\n  d[\"拆成一组字段\"]\n  a --> b\n  b -->|逐行| c\n  c -->|按分隔符| d",
+  "program-input": "flowchart TD\n  a[\"读入一行文字\"]\n  b[\"转成整数或小数\"]\n  c[\"参与运算\"]\n  d[\"按要求显示\"]\n  a -->|int 或 float| b\n  b --> c\n  c -->|格式化再打印| d",
+  "program-branches": "flowchart TD\n  a[\"尝试把文字转成数字\"]\n  b[\"比较数值\"]\n  c[\"提示输入错误\"]\n  d[\"选择对应输出\"]\n  a -->|成功| b\n  a -->|失败| c\n  b -->|按条件| d",
+  "program-loops": "flowchart TD\n  a[\"确定要画几行\"]\n  b[\"循环得到当前行号\"]\n  c[\"根据行号产生字符\"]\n  d[\"显示这一行\"]\n  a -->|range| b\n  b --> c\n  c -->|print| d",
+  "program-lists": "flowchart TD\n  a[\"一行文字\"]\n  b[\"拆成一组字符串\"]\n  c[\"逐项转成数字\"]\n  d[\"按数值大小排序\"]\n  a -->|split| b\n  b -->|int| c\n  c -->|sorted| d",
+  "program-functions": "flowchart TD\n  a[\"调用时给出 n\"]\n  b[\"能直接求结果吗？\"]\n  c[\"直接返回\"]\n  d[\"先求更小的情况\"]\n  a --> b\n  b -->|能| c\n  b -->|不能| d\n  d -.-> a",
+  "program-random": "flowchart TD\n  a[\"确定抽样范围\"]\n  b[\"随机抽取多次\"]\n  c[\"数出命中的次数\"]\n  d[\"计算命中比例\"]\n  a --> b\n  b -->|逐次判断| c\n  c -->|除以总次数| d",
+  "program-files": "flowchart TD\n  a[\"逐行读取记录\"]\n  b[\"拆出名称与数值\"]\n  c[\"按字典的键找记录\"]\n  d[\"累加后再输出\"]\n  a --> b\n  b -->|名称作键| c\n  c --> d"
+}
