@@ -549,6 +549,7 @@ main {
   background: #f1f7f3;
   font-family: Consolas, "Cascadia Code", monospace;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .lesson-topics {
@@ -749,6 +750,7 @@ main {
 .text-content p {
   margin: 0 0 9px;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .text-content p:last-child {
@@ -940,4 +942,102 @@ summary {
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: .85rem;
+}
+
+@media (max-width: 900px) {
+  .header-inner,
+  .site-nav-inner,
+  main {
+    width: calc(100% - 32px);
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 26px 0 22px;
+  }
+
+  .overview {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .overview-item {
+    flex: 1 1 88px;
+    min-width: 0;
+    padding: 10px 8px;
+  }
+
+  .site-nav-inner {
+    flex-wrap: wrap;
+  }
+
+  .course-progress {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .lesson-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .lesson-sidebar {
+    position: static;
+  }
+
+  .lesson-sidebar-nav {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
+  .lesson-heading,
+  .lesson-section,
+  .question-card {
+    padding: 16px 15px;
+  }
+
+  .lesson-code {
+    padding: 12px 11px;
+    font-size: .88rem;
+  }
+
+  .toolbar {
+    top: 0;
+    padding: 11px 12px;
+  }
+
+  .topic-control {
+    width: 100%;
+  }
+
+  .topic-control select {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+
+  .progress-box {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .progress-box progress {
+    flex: 1 1 auto;
+    width: auto;
+  }
+
+  .jump {
+    width: 100%;
+  }
+
+  .jump input {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+
+  .topic-heading {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
 }

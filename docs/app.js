@@ -5,6 +5,72 @@ const banks = {
 };
 const courseModules = [
   {
+    id: "syntax",
+    title: "代码的书写规则",
+    summary: "先看懂代码是怎么写的：冒号、缩进、引号和续行。",
+    objective: "能照着写出格式正确的 Python 代码，并看懂最常见的格式报错。",
+    rules: [
+      "Python 用冒号 : 开启一个代码块。if、for、while、def、with 这些行的末尾都要写英文冒号，下一行开始缩进的内容才属于它。",
+      "缩进就是行首的空格，用来表示归属关系，不是排版美化。同一块的缩进必须一致，通常用 4 个空格；缩进错了会直接报 IndentationError，或者让语句落进错误的块里。",
+      "不要混用 Tab 和空格。屏幕上看着对齐，Python 却可能认为不一致；把编辑器设成「按 Tab 插入 4 个空格」最省事。",
+      "一般一行写一条语句，行尾不需要分号。要把长语句拆成几行，可以在行尾加反斜杠 \\ 显式续行；如果内容本来就在 () [] {} 里面，直接换行即可，这叫隐式续行，更推荐。",
+      "字符串用单引号或双引号都行，两者等价。字符串里要放引号时，外层用另一种引号，例如 \"他说：'你好'\"。三引号 ''' 或 \"\"\" 包起来的是可以跨行的字符串，它不是注释。",
+      "Python 区分大小写。Name 和 name 是两个不同的名字；True、False、None 首字母必须大写，写成 true 会报 NameError。",
+      "所有符号都要用英文半角。中文括号（）、中文引号“”、中文逗号，以及全角空格都会导致 SyntaxError，这是初学阶段最常见的报错来源。",
+      "把代码存成 hello.py，在终端执行 python hello.py 就能运行。直接输入 python 进入的是交互式环境，输入一行立刻执行一行，适合试小片段；完整程序要写成文件再运行。",
+      "报错信息从下往上读：最后一行是错误类型和原因，上面的 File ... line N 指出出错位置。SyntaxError 是写法不合法，IndentationError 是缩进不对，NameError 是用了没定义过的名字。",
+    ],
+    example: {
+      code: 'score = 72\nif score >= 60:\n    print("及格")\n    print("继续加油")\nprint("判定结束")',
+      explanation: [
+        "if 行末尾的冒号开启一个代码块，后面两行都缩进 4 个空格，因此都属于这个分支。",
+        "最后一行没有缩进，不属于 if，无论条件是否成立都会执行。",
+      ],
+      output: "及格\n继续加油\n判定结束",
+    },
+    additionalExamples: [
+      {
+        title: "缩进改变语句归属",
+        code: 'for i in range(3):\n    print("循环内", i)\nprint("循环外")',
+        explanation: [
+          "缩进的那行每轮都执行，所以打印三次。",
+          "不缩进的那行在循环结束后只执行一次。",
+        ],
+        output: "循环内 0\n循环内 1\n循环内 2\n循环外",
+      },
+      {
+        title: "两种续行写法",
+        code: "total = 1 + 2 + \\\n    3 + 4\nwords = [\"甲\",\n         \"乙\"]\nprint(total, words)",
+        explanation: [
+          "第一处用行尾反斜杠把一条语句接到下一行。",
+          "第二处在方括号内直接换行，不需要反斜杠。",
+        ],
+        output: "10 ['甲', '乙']",
+      },
+      {
+        title: "引号与三引号字符串",
+        code: "a = 'Python'\nb = \"Python\"\nc = \"他说：'你好'\"\nd = \"\"\"第一行\n第二行\"\"\"\nprint(a == b, c)\nprint(d)",
+        explanation: [
+          "单引号和双引号写出的字符串完全相同，所以 a == b 成立。",
+          "外层用双引号，里面就能直接放单引号。",
+          "三引号里的换行会保留下来，它是字符串内容，不是注释。",
+        ],
+        output: "True 他说：'你好'\n第一行\n第二行",
+      },
+      {
+        title: "关键字的大小写",
+        code: "print(True, False, None)",
+        explanation: [
+          "这三个名字首字母必须大写。",
+          "写成 true、false、none 会报 NameError，因为 Python 认为那是你没定义过的名字。",
+        ],
+        output: "True False None",
+      },
+    ],
+    topics: [],
+    programNumbers: [],
+  },
+  {
     id: "basics",
     title: "基础与输入输出",
     summary: "认识 Python 程序、变量、输入和输出。",
@@ -13,7 +79,9 @@ const courseModules = [
       ".py 是 Python 程序文件的常见后缀。程序通常从上往下执行；变量就是给一个值起名字，例如 age = 18，不需要先声明它是什么类型。",
       "注释是给人看的说明文字，单行注释从 # 开始。变量名（标识符）不能以数字开头；if、for 等关键字是 Python 保留的词，不能拿来当变量名。",
       "input() 读入的是文字（字符串），例如输入 18 得到的是 \"18\"；要拿它做整数加法，先用 int() 转换，需要小数时用 float()。",
-      "print() 把内容显示出来。format() 里的 {} 是待填入内容的空位；空格和标点也会原样输出。",
+      "一个等号 = 是赋值，把右边的值交给左边的名字；两个等号 == 才是比较是否相等。age = 18 是设定年龄，age == 18 是判断年龄是不是 18。",
+      "print() 把内容显示出来，默认在末尾补一个换行，所以连续两次 print 会显示成两行。end=\"\" 可以去掉这个换行，sep 决定多个内容之间用什么隔开，默认是空格。",
+      "format() 里的 {} 是待填入内容的空位；空格和标点也会原样输出。",
       "eval() 会把输入内容当作 Python 表达式来执行；不要用它处理不可信的输入，普通数字转换优先使用 int() 或 float()。",
     ],
     example: {
@@ -30,6 +98,24 @@ const courseModules = [
         title: "格式化小数位",
         code: 'price = 12.5\nprint("价格：{:.2f}".format(price))',
         output: "价格：12.50",
+      },
+      {
+        title: "赋值与比较不是一回事",
+        code: "age = 18\nprint(age == 18)\nprint(age == 20)",
+        explanation: [
+          "第一行把 18 交给名字 age，这是赋值。",
+          "后面两行用 == 判断相等，结果分别是 True 和 False。",
+        ],
+        output: "True\nFalse",
+      },
+      {
+        title: "控制换行与分隔符",
+        code: 'print("A", end="")\nprint("B")\nprint("C", "D", sep="-")',
+        explanation: [
+          "end=\"\" 去掉第一次输出的换行，所以 A 和 B 连在同一行。",
+          "sep=\"-\" 把多个内容之间的默认空格换成短横线。",
+        ],
+        output: "AB\nC-D",
       },
     ],
     topics: [
@@ -51,6 +137,9 @@ const courseModules = [
       "/ 是普通除法（10 / 3 得到约 3.33）；// 是整除（只取商的整数部分）；% 求余（10 % 3 得到 1）；** 表示乘方（2 ** 3 得到 8）。",
       "先算括号里的内容；没有括号时，乘除通常先于加减，所以 2 + 3 * 4 等于 14，而不是 20。",
       "二进制、八进制、十六进制是同一个数的不同写法；bin(10)、oct(10)、hex(10) 分别得到这三种写法。复数的 .real 和 .imag 分别读取实部和虚部，例如 (2+3j).real 是 2.0，.imag 是 3.0。",
+      "反过来把某种进制的文字转成整数，用 int(文字, 进制)，例如 int(\"1010\", 2) 得到 10，int(\"ff\", 16) 得到 255。代码里直接写 0b1010、0o17、0xff 也表示同一个数。",
+      "位运算是把整数当成一排二进制位来操作：& 两位都是 1 才得 1，| 有一位是 1 就得 1，^ 两位不同得 1，~ 逐位取反（结果等于 -x-1），<< 左移相当于乘 2，>> 右移相当于整除 2。它和 and / or 不同，and / or 判断的是真假。",
+      "几个常用内置函数：abs() 取绝对值，pow(a, b) 求 a 的 b 次方，divmod(a, b) 一次返回商和余数组成的元组，例如 divmod(17, 5) 得到 (3, 2)。",
       "除法前确认分母不是 0。round(x, n) 把数值四舍五入到 n 位；如果题目要求输出固定 n 位小数（例如 2.00），要用格式化，而不是只靠 round()。",
       "计算应用题时先把公式拆成小步骤。向上取整是把数值进到更大的整数（ceil(2.1) 得到 3），可从 Python 自带的 math 工具箱导入 ceil。",
     ],
@@ -94,6 +183,34 @@ const courseModules = [
         code: "from math import ceil\nprint(ceil(2.1))",
         output: "3",
       },
+      {
+        title: "进制文字与整数互转",
+        code: 'print(int("1010", 2), int("ff", 16), int("17", 8))\nprint(bin(10), oct(10), hex(10))',
+        explanation: [
+          "int(文字, 进制) 按指定进制读入文字，得到十进制整数。",
+          "bin / oct / hex 反过来把整数写成三种进制的文字，前缀 0b、0o、0x 表示进制。",
+        ],
+        output: "10 255 15\n0b1010 0o12 0xa",
+      },
+      {
+        title: "位运算",
+        code: "a, b = 0b1100, 0b1010\nprint(a & b, a | b, a ^ b)\nprint(a << 1, a >> 2, ~a)",
+        explanation: [
+          "a 是 12（二进制 1100），b 是 10（二进制 1010）。",
+          "& 取都为 1 的位得 1000 即 8；| 得 1110 即 14；^ 得 0110 即 6。",
+          "左移 1 位相当于乘 2 得 24；右移 2 位相当于整除 4 得 3；~12 等于 -13。",
+        ],
+        output: "8 14 6\n24 3 -13",
+      },
+      {
+        title: "绝对值、乘方与商余",
+        code: "print(divmod(17, 5), pow(2, 5), abs(-3))",
+        explanation: [
+          "divmod 一次给出商 3 和余数 2，等价于 17 // 5 和 17 % 5。",
+          "pow(2, 5) 与 2 ** 5 相同；abs(-3) 去掉负号。",
+        ],
+        output: "(3, 2) 32 3",
+      },
     ],
     topics: [
       "除法、余数与优先级",
@@ -112,6 +229,9 @@ const courseModules = [
       "if、elif、else 是分支判断：像岔路口一样从上往下检查条件，执行第一个符合的分支。",
       "比较运算会得到 True（成立）或 False（不成立）；可以连写范围，例如 0 <= score <= 100 表示 score 在 0 到 100 之间。",
       "and 表示两个条件都成立，or 表示至少一个成立，not 表示相反。短路就是结果已经确定后不再检查后面的条件：False and ... 不必继续算右边。",
+      "条件位置不一定要写比较式，任何值都能当条件。0、0.0、空字符串 \"\"、空列表 []、空字典 {}、空元组 ()、None 都算假，其余算真；注意非空字符串 \"0\" 是真，因为它有内容。",
+      "== 比较两个值是否相等，is 比较是不是同一个对象。两份内容相同的列表用 == 成立、用 is 不成立。判断是否为空值要写 x is None，不要写 x == None。",
+      "二分支还有一种紧凑写法：值A if 条件 else 值B，整个式子会算出一个值，可以直接赋给变量。它用 else，不是 elif；elif 只用于语句形式的多分支。",
       "范围判断要明确上下界，例如是否包含 0 或 100；必要时先拦住超出范围的输入，再处理正常情况。",
       "闰年：能被 400 整除，或能被 4 整除且不能被 100 整除；不能只判断能否被 4 整除。",
       "三角形先检查三边为正且两短边之和大于最长边，再分类；等边判断应放在等腰之前。",
@@ -136,6 +256,34 @@ const courseModules = [
         code: "for year in (1900, 2000, 2028):\n    leap = year % 400 == 0 or (year % 4 == 0 and year % 100 != 0)\n    print(year, leap)",
         output: "1900 False\n2000 True\n2028 True",
       },
+      {
+        title: "哪些值算假",
+        code: 'for value in (0, "", [], {}, None, 1, "0"):\n    print(repr(value), bool(value))',
+        explanation: [
+          "bool() 把任意值换成 True 或 False，用来看它在条件里算真还是算假。",
+          "零、空容器和 None 都算假。",
+          "字符串 \"0\" 里有字符，所以算真；repr() 只是把内容原样显示出来便于区分。",
+        ],
+        output: "0 False\n'' False\n[] False\n{} False\nNone False\n1 True\n'0' True",
+      },
+      {
+        title: "is 与 == 的区别",
+        code: "a = [1, 2]\nb = [1, 2]\nprint(a == b, a is b)\nc = a\nprint(a is c)",
+        explanation: [
+          "a 和 b 内容相同但是两份独立的列表，所以 == 成立、is 不成立。",
+          "c = a 让 c 指向同一份列表，因此 a is c 成立。",
+        ],
+        output: "True False\nTrue",
+      },
+      {
+        title: "紧凑的二分支写法",
+        code: 'score = 72\nlabel = "及格" if score >= 60 else "不及格"\nprint(label)',
+        explanation: [
+          "条件成立时整个式子取 if 左边的值，否则取 else 右边的值。",
+          "结果可以直接赋给变量，不必写成四行的 if / else 语句。",
+        ],
+        output: "及格",
+      },
     ],
     topics: [
       "分支和区间边界",
@@ -149,7 +297,9 @@ const courseModules = [
     summary: "用 for、while 和循环控制完成重复计算。",
     objective: "能控制循环次数、更新状态，并读懂嵌套循环。",
     rules: [
-      "for 循环可逐个处理一组值；range(start, stop) 产生从 start 开始、到 stop 前一位为止的整数，例如 range(1, 4) 是 1、2、3。",
+      "for 循环可逐个处理一组值；range(start, stop) 产生从 start 开始、到 stop 前一位为止的整数，例如 range(1, 4) 是 1、2、3。只写 range(n) 时从 0 开始。",
+      "range 还能接第三个参数当步长：range(1, 10, 3) 得到 1、4、7；步长为负就倒着走，range(5, 0, -1) 得到 5、4、3、2、1。stop 始终不包含在结果里。",
+      "enumerate(序列) 在遍历的同时给出下标，写 for i, value in enumerate(names) 就能同时拿到位置和值，start=1 可以让编号从 1 开始。zip(甲, 乙) 把两个序列按位置配成一对，长度不同时以较短的为准。",
       "while 表示“只要条件成立就重复”。每轮要改变相关变量；否则条件一直成立，程序可能永远停不下来。",
       "break 立刻结束整个循环；continue 只跳过这一轮，接着进行下一轮。循环后的 else 只在循环没有被 break 提前结束时执行。",
       "双层循环就是循环里面再套一个循环；通常每处理一个外层值，内层都会从头运行一遍。",
@@ -195,6 +345,16 @@ const courseModules = [
         code: 'for row in range(1, 3):\n    line = []\n    for col in range(1, 4):\n        line.append(str(row * col))\n    print(" ".join(line))',
         output: "1 2 3\n2 4 6",
       },
+      {
+        title: "步长、enumerate 与 zip",
+        code: 'print(list(range(1, 10, 3)))\nnames = ["甲", "乙"]\nscores = [90, 82]\nfor i, name in enumerate(names, start=1):\n    print(i, name)\nfor name, score in zip(names, scores):\n    print(name, score)',
+        explanation: [
+          "range(1, 10, 3) 从 1 开始每次加 3，到 10 之前停下，得到 1、4、7。",
+          "enumerate 配 start=1，编号从 1 而不是 0 开始。",
+          "zip 把姓名和分数按位置配对，一次取出两个值。",
+        ],
+        output: "[1, 4, 7]\n1 甲\n2 乙\n甲 90\n乙 82",
+      },
     ],
     topics: [
       "遍历、范围和计数",
@@ -213,12 +373,18 @@ const courseModules = [
     objective: "能访问、修改和遍历序列，并区分可变与不可变对象。",
     rules: [
       "序列是按顺序排好的一串内容，例如字符串里的字符、列表里的数字。索引是位置编号，从 0 开始；切片用 start:stop 取一段，stop 位置不包含在结果里。",
-      "字符串是一串文字，创建后不能直接改其中某个字符；split() 按分隔符拆开，join() 把多段文字连起来，replace() 替换文字。",
-      "列表是可以修改的一串值。b = a 会让 a 和 b 指向同一份列表；b = a.copy() 会复制外层列表。浅拷贝指只复制这一层，若里面还有列表等内容，内层仍可能共用。",
+      "切片还能写第三个参数当步长：text[1:5:2] 每隔一个取一个，text[::2] 从头到尾隔一个取一个。负索引从末尾数起，-1 是最后一个；text[::-1] 步长为负，得到整个倒序的副本。",
+      "省略 start 表示从头开始，省略 stop 表示到末尾结束，所以 text[:3] 是前三个、text[3:] 是从第 4 个到最后。切片越界不会报错，只会取到能取的部分；单个索引越界会报 IndexError。",
+      "字符串是一串文字，创建后不能直接改其中某个字符；split() 按分隔符拆开，join() 把多段文字连起来，replace() 替换文字。这些方法都返回新字符串，原字符串不变。",
+      "字符串还有一批常用方法：strip() 去掉两端空白（lstrip / rstrip 只去一端），lower / upper / swapcase 换大小写，find() 查子串位置（找不到返回 -1，而 index() 找不到会报错），count() 数出现次数，startswith / endswith 判断开头结尾，zfill() 左侧补零，center / ljust / rjust 按指定宽度补齐。",
+      "列表是可以修改的一串值。b = a 会让 a 和 b 指向同一份列表；b = a.copy() 会复制外层列表。浅拷贝指只复制这一层，若里面还有列表等内容，内层仍可能共用；要连内层一起独立复制，用 copy 模块的 deepcopy()。",
+      "列表常用方法：append 末尾加一个，extend 把另一个序列的元素逐个加进来，insert 按位置插入，remove 按值删除第一个匹配项，pop 按下标取出并删除（不给下标就取最后一个），reverse 原地倒序，clear 清空，index 查位置，count 数出现次数。",
+      "列表推导式是把循环写成一行的造表方式：[n * n for n in range(1, 6)] 得到平方表，后面还能加 if 筛选，例如 [n for n in range(10) if n % 2 == 0]。它和 for 循环等价，只是更紧凑。",
       "sorted(values) 排序后返回一份新列表；values.sort() 则直接改变原列表。二维列表就是列表里面再放列表，例如 [[1, 2], [3, 4]]。",
-      "元组像列表一样按顺序放多个值，但建立后不能修改；打包是把多个值放进一个元组，解包是把元组里的值分别放进变量。ord() 和 chr() 可互换字符与 Unicode 编号（字符在计算机里的数字编码）。",
+      "元组像列表一样按顺序放多个值，但建立后不能修改；打包是把多个值放进一个元组，解包是把元组里的值分别放进变量。只放一个元素时必须写成 (1,)，那个逗号不能省，否则 (1) 只是加了括号的整数 1。ord() 和 chr() 可互换字符与 Unicode 编号（字符在计算机里的数字编码）。",
       "insert(index, value) 在指定位置插入，append(value) 加到末尾；del 和切片可删除连续元素。",
-      "列表可用 + 拼接、* 重复。set 是不保留重复项的集合；配合 sorted() 可去重并排序。",
+      "列表可用 + 拼接、* 重复。set 是不保留重复项的集合，用 {} 或 set() 建立（空集合只能写 set()，因为 {} 是空字典）；配合 sorted() 可去重并排序。",
+      "集合支持四种运算：| 并集（两边的元素都要）、& 交集（两边都有的）、- 差集（左边有而右边没有的）、^ 对称差（只在一边出现的）。add 添加元素，discard 删除元素且不存在时不报错。集合无序，不能按下标访问。",
       "字符串 replace() 返回新字符串；split() 拆分文本时留意前导零和分隔符。",
       "统计题先收集数据再排序。均值是总和除以数量；中位数是排序后中间的数；方差描述数据离平均值有多分散。空数据时要按题目要求处理，不能直接除以 0。",
     ],
@@ -252,6 +418,73 @@ const courseModules = [
         code: 'text = "a.04"\nfixed = text.replace("a", "A")\nwhole, fraction = fixed.split(".")\nprint(whole, fraction)',
         output: "A 04",
       },
+      {
+        title: "切片步长与负索引",
+        code: 'text = "Python"\nprint(text[-1], text[::-1], text[1:5:2])\nprint(text[::2])',
+        explanation: [
+          "-1 取最后一个字符 n。",
+          "步长 -1 表示倒着走完整串，得到 nohtyP。",
+          "text[1:5:2] 在索引 1 到 4 之间每隔一个取，拿到索引 1 和 3，即 yh；text[::2] 从头隔一个取，得到 Pto。",
+        ],
+        output: "n nohtyP yh\nPto",
+      },
+      {
+        title: "列表的增删与倒序",
+        code: "items = [3, 1, 2]\nitems.extend([4, 5])\nitems.remove(1)\nlast = items.pop()\nitems.reverse()\nprint(items, last, items.count(3), items.index(2))",
+        explanation: [
+          "extend 把 4、5 逐个加到末尾；remove(1) 按值删掉第一个 1。",
+          "pop() 不给下标就取出并删除最后一个元素，所以 last 是 5。",
+          "reverse 原地倒序；count 数出 3 出现 1 次，index 找到 2 的下标是 1。",
+        ],
+        output: "[4, 2, 3] 5 1 1",
+      },
+      {
+        title: "字符串常用方法",
+        code: 'text = "  Hello Python  "\nprint(text.strip(), text.strip().lower())\nprint("python".startswith("py"), "python".endswith("on"))\nprint("banana".count("a"), "banana".find("na"))\nprint("7".zfill(3), "ab".center(6, "*"))',
+        explanation: [
+          "strip 去掉两端空格，lower 换成小写，原字符串始终没被改动。",
+          "startswith / endswith 返回真假；count 数出 a 出现 3 次，find 给出 na 首次出现的位置 2。",
+          "zfill(3) 左侧补零到 3 位；center(6, \"*\") 用星号把内容居中补到宽度 6。",
+        ],
+        output: "Hello Python hello python\nTrue True\n3 2\n007 **ab**",
+      },
+      {
+        title: "列表推导式",
+        code: "squares = [n * n for n in range(1, 6)]\nevens = [n for n in range(10) if n % 2 == 0]\nprint(squares)\nprint(evens)",
+        explanation: [
+          "第一个式子对 1 到 5 每个数求平方，等价于用 for 循环 append。",
+          "第二个式子加了 if 筛选，只留下偶数。",
+        ],
+        output: "[1, 4, 9, 16, 25]\n[0, 2, 4, 6, 8]",
+      },
+      {
+        title: "集合的四种运算",
+        code: "a = {1, 2, 3}\nb = {3, 4}\nprint(sorted(a | b), sorted(a & b), sorted(a - b), sorted(a ^ b))",
+        explanation: [
+          "| 并集收齐两边元素，& 交集只留两边都有的 3。",
+          "- 差集留下左边独有的 1、2；^ 对称差留下只在一边出现的 1、2、4。",
+          "集合本身无序，这里用 sorted 转成列表，输出顺序才稳定。",
+        ],
+        output: "[1, 2, 3, 4] [3] [1, 2] [1, 2, 4]",
+      },
+      {
+        title: "浅拷贝与深拷贝",
+        code: "import copy\ngrid = [[1, 2], [3, 4]]\nshallow = grid.copy()\ndeep = copy.deepcopy(grid)\ngrid[0][0] = 9\nprint(shallow[0][0], deep[0][0])",
+        explanation: [
+          "copy() 只复制外层，内层两个小列表仍与原来共用，所以改 grid 会影响 shallow。",
+          "deepcopy() 连内层一起复制，因此 deep 不受影响。",
+        ],
+        output: "9 1",
+      },
+      {
+        title: "单元素元组的逗号",
+        code: "one = (1,)\nnot_tuple = (1)\nprint(type(one).__name__, type(not_tuple).__name__)",
+        explanation: [
+          "带逗号的 (1,) 才是元组。",
+          "(1) 里的括号只起分组作用，结果仍是整数。",
+        ],
+        output: "tuple int",
+      },
     ],
     topics: [
       "字符编码与循环移位",
@@ -276,6 +509,9 @@ const courseModules = [
       "计数时先取旧次数；第一次出现时从 0 开始，然后加 1。keys() 查看所有键，values() 查看所有值，items() 同时查看两者。",
       "用 in 检查字典里有没有某个键。字典写入相同键多次时只保留最后一个值。",
       "d.keys() 和 d.values() 提供字典中的键和值；list(d.keys()) 可把键变成列表，sum(d.values()) 可把数值加总。分组时可把类别作为新字典的键。",
+      "字典的键必须是不可变对象，字符串、数字、元组可以当键，列表和字典不行，否则报 TypeError。值没有限制。",
+      "删除与合并：pop(键) 取出并删除该键的值，键不存在时可给第二个参数当备用值；popitem() 删除最后插入的一组；update(另一个字典) 批量合并，同名的键会被覆盖；clear() 清空。setdefault(键, 备用值) 在键不存在时先写入备用值再返回它，常用来初始化计数或分组。",
+      "字典按插入顺序保存内容，遍历时先插入的先出现。直接用 d[键] 取不存在的键会报 KeyError，所以查不确定的键要用 get 或先用 in 判断。",
       "多行查询题要按规定顺序读取键和值；命中后可 break，缺失键时先判断再取值。",
     ],
     example: {
@@ -297,6 +533,16 @@ const courseModules = [
         code: 'items = {"A": "red", "B": "blue", "C": "red"}\ncounts = {}\nfor category in items.values():\n    counts[category] = counts.get(category, 0) + 1\nprint(counts["red"], counts["blue"])',
         output: "2 1",
       },
+      {
+        title: "合并、补默认值与删除",
+        code: 'scores = {"Amy": 90}\nscores.update({"Bo": 82})\nscores.setdefault("Cy", 0)\nremoved = scores.pop("Amy")\nprint(scores, removed)\nprint(sorted(scores.keys()), list(scores.values()))',
+        explanation: [
+          "update 把 Bo 合并进来；setdefault 发现没有 Cy，就写入 0。",
+          "pop(\"Amy\") 取出 90 并把这一组删掉，所以剩下的字典只有 Bo 和 Cy。",
+          "字典按插入顺序排列，这里用 sorted 让键的输出顺序稳定。",
+        ],
+        output: "{'Bo': 82, 'Cy': 0} 90\n['Bo', 'Cy'] [82, 0]",
+      },
     ],
     topics: [
       "字典查值、遍历、计数与清空",
@@ -312,11 +558,14 @@ const courseModules = [
       "函数是给一段可重复使用的代码起名字。用 def 定义，用函数名加括号来调用。参数是传给函数的输入；按顺序传入叫位置参数，写出参数名再传值叫关键字参数。",
       "print() 把内容显示给人看；return 把结果交回给调用函数的地方，之后还能继续计算。",
       "在函数里新建的普通变量通常只在函数内部使用，叫局部变量。列表等可修改对象若被传进函数，函数改它的内容时外面也会看到变化。",
+      "在函数里给一个名字赋值，默认建立的是局部变量，即使外面有同名变量也不会改到它。要真的修改外层的值，需要在函数里写 global 名字 声明；如果是修改外层函数（不是最外层）的变量，用 nonlocal。改列表内容不需要声明，重新给列表名赋值才需要。",
       "递归是函数再次调用自己。必须有一个不用再调用自己的停止情况（基本情况），并让每次调用离停止情况更近，否则会一直调用下去。",
       "汉诺塔把 n 个盘的任务拆成三步：先移开 n-1 个盘，移动最大盘，再把 n-1 个盘移到目标柱。",
       "函数尽量只负责一件清楚的事：参数提供输入，return 交回结果。这样更容易理解、测试和重复使用。",
       "lambda 是写短小函数的简写形式；排序时 key 可以指定“按什么内容比较”，例如按分数排序。",
-      "默认参数是在调用时没提供该输入就使用的备用值；*args 可接收任意数量的位置参数，并把它们收集成一个元组。",
+      "map(函数, 序列) 把函数逐个作用到元素上，filter(函数, 序列) 只留下函数返回真的元素。两者都返回惰性对象，要看内容需套一层 list()。它们常与 lambda 搭配，也可以用列表推导式替代。",
+      "默认参数是在调用时没提供该输入就使用的备用值；*args 可接收任意数量的位置参数，并把它们收集成一个元组；**kwargs 接收任意数量的关键字参数，收集成一个字典。定义时的顺序是：普通参数、默认参数、*args、**kwargs。",
+      "默认值不要用列表或字典这类可变对象。默认值只在定义函数时创建一次，之后每次调用共用同一份，会出现上一次的内容残留。正确写法是把默认值设成 None，在函数体里判断后再新建列表。",
       "批量筛选可把判断写成返回布尔值的函数；递归调用必须 return 下一层结果。",
       "遇到循环版和递归版同题时，分别明确状态更新与递归基例，避免漏掉 n=0 或边界值。",
     ],
@@ -340,6 +589,43 @@ const courseModules = [
         code: "def total(*values):\n    result = 0\n    for value in values:\n        result += value\n    return result\n\nprint(total(2, 3, 4))",
         output: "9",
       },
+      {
+        title: "global 与 nonlocal",
+        code: "count = 0\ndef bump():\n    global count\n    count += 1\nbump()\nbump()\nprint(count)\n\ndef outer():\n    total = 0\n    def inner():\n        nonlocal total\n        total += 5\n    inner()\n    return total\nprint(outer())",
+        explanation: [
+          "bump 里声明 global count，改的就是最外层那个 count，两次调用后是 2。",
+          "inner 要改的是外层函数 outer 的 total，不是最外层变量，所以用 nonlocal。",
+          "去掉这两句声明，赋值只会建立局部变量，外面的值不变。",
+        ],
+        output: "2\n5",
+      },
+      {
+        title: "默认值不要用可变对象",
+        code: "def bad(item, bucket=[]):\n    bucket.append(item)\n    return bucket\nprint(bad(1))\nprint(bad(2))\n\ndef good(item, bucket=None):\n    if bucket is None:\n        bucket = []\n    bucket.append(item)\n    return bucket\nprint(good(1))\nprint(good(2))",
+        explanation: [
+          "bad 的默认列表只在定义时创建一次，第二次调用沿用了上一次的内容，所以变成 [1, 2]。",
+          "good 把默认值设为 None，每次调用在函数体里新建列表，两次结果互不影响。",
+        ],
+        output: "[1]\n[1, 2]\n[1]\n[2]",
+      },
+      {
+        title: "参数顺序与 **kwargs",
+        code: 'def show(a, b=2, *args, **kwargs):\n    print(a, b, args, kwargs)\nshow(1)\nshow(1, 3, 4, 5, name="Ada")',
+        explanation: [
+          "只传 1 时，b 用默认值 2，多余的位置参数和关键字参数都是空的。",
+          "第二次调用里 3 覆盖 b，4 和 5 进入 args 元组，name=\"Ada\" 进入 kwargs 字典。",
+        ],
+        output: "1 2 () {}\n1 3 (4, 5) {'name': 'Ada'}",
+      },
+      {
+        title: "map 与 filter",
+        code: "nums = [1, 2, 3, 4]\nprint(list(map(lambda n: n * n, nums)))\nprint(list(filter(lambda n: n % 2 == 0, nums)))",
+        explanation: [
+          "map 把每个元素平方；filter 只保留判断为真的偶数。",
+          "两者返回惰性对象，所以套 list() 才能看到全部内容。",
+        ],
+        output: "[1, 4, 9, 16]\n[2, 4]",
+      },
     ],
     topics: [
       "局部名字、全局名字和共享列表",
@@ -357,10 +643,13 @@ const courseModules = [
     summary: "导入常用功能、处理异常并读写文本和 CSV。",
     objective: "能理解异常分支，并按题意读写文件、处理编码。",
     rules: [
-      "模块是装有一组相关功能的代码文件。import 把模块引入当前程序；Python 自带的标准库通常不需要另外安装。",
+      "模块是装有一组相关功能的代码文件。import 把模块引入当前程序；Python 自带的标准库通常不需要另外安装。三种写法：import math 之后要写 math.sqrt(4)；from math import sqrt 之后直接写 sqrt(4)；import math as m 是起别名，之后写 m.sqrt(4)。",
       "异常是程序运行时遇到的问题，例如把 \"abc\" 转成整数会失败。try / except 让程序尝试运行一段代码，并在指定错误发生时执行备用处理。",
+      "完整的异常语句是 try / except / else / finally：没有异常时走 else，无论有没有异常 finally 都会执行，常用来做收尾。except 可以写多个，自上而下匹配第一个符合的类型；except Exception as error 能拿到错误对象查看原因。",
+      "raise 用来主动抛出异常，例如 if b == 0: raise ValueError(\"除数不能为 0\")。常见异常类型：ValueError 值格式不对，TypeError 类型不匹配，ZeroDivisionError 除以零，IndexError 下标越界，KeyError 字典没有这个键，NameError 名字未定义，FileNotFoundError 文件不存在，SyntaxError 与 IndentationError 属于写法错误，在运行前就会报出。",
       "with open(...) as file: 打开文件；缩进代码结束后会自动关闭文件，不必手动处理关闭步骤。",
-      "read() 读取文件内容，readline() 读取一行，write() 写入内容。文件位置是程序下一次读写从哪里开始；打开模式决定读取还是写入，路径指出文件在哪里，编码决定文字如何转换为字节。",
+      "read() 读取文件内容，readline() 读取一行，readlines() 把剩余各行读成列表（行末换行会保留），write() 写入内容，writelines() 把字符串列表依次写入但不自动补换行。文件位置是程序下一次读写从哪里开始，seek(0) 回到开头，tell() 报告当前位置。",
+      "打开模式决定能做什么：r 只读（文件必须存在），w 只写（会清空原有内容，不存在则新建），a 追加写到末尾，r+ 可读可写且不清空，w+ 可读可写但会清空，a+ 可读可追加。模式里加 b 表示按字节读写二进制文件，此时不能指定 encoding。路径指出文件在哪里，编码决定文字如何转换为字节。",
       "CSV 是用逗号分隔栏位的表格文本，例如 name,score；处理时通常一行一行读取。编码是文字在文件中的存储方式，打开文件时要与实际编码一致，否则可能乱码或报错。",
       "math.factorial() 是 Python 自带数学工具箱里的阶乘函数；阶乘只接受非负整数，例如 5! = 5×4×3×2×1。",
       "ValueError 表示值的格式不符合转换要求，例如 int(\"abc\")。把可能失败的转换放在 try 中，成功后再计算和格式化。",
@@ -402,6 +691,45 @@ const courseModules = [
         title: "导入标准库函数",
         code: "import math\nprint(math.factorial(5))",
         output: "120",
+      },
+      {
+        title: "import 的三种写法",
+        code: "import math\nfrom math import sqrt\nimport math as m\nprint(math.pi, sqrt(16), m.floor(2.7))",
+        explanation: [
+          "import math 之后要用 math. 前缀访问里面的名字。",
+          "from math import sqrt 把 sqrt 直接引进来，调用时不用前缀。",
+          "import math as m 只是起别名，m 和 math 指向同一个模块。",
+        ],
+        output: "3.141592653589793 4.0 2",
+      },
+      {
+        title: "raise 主动抛出与 finally 收尾",
+        code: 'def divide(a, b):\n    if b == 0:\n        raise ValueError("除数不能为 0")\n    return a / b\ntry:\n    print(divide(6, 0))\nexcept ValueError as error:\n    print("捕获:", error)\nfinally:\n    print("总会执行")',
+        explanation: [
+          "除数为 0 时用 raise 主动抛出 ValueError，而不是让程序算出错误结果。",
+          "except 接住异常，as error 拿到错误对象，打印出抛出时写的说明。",
+          "finally 不论有没有异常都会执行，适合放关闭资源之类的收尾动作。",
+        ],
+        output: "捕获: 除数不能为 0\n总会执行",
+      },
+      {
+        title: "认识常见异常类型",
+        code: 'samples = [lambda: int("abc"), lambda: 1 / 0, lambda: [1][5], lambda: {}["k"]]\nfor sample in samples:\n    try:\n        sample()\n    except Exception as error:\n        print(type(error).__name__)',
+        explanation: [
+          "四个片段分别触发：值格式不对、除以零、下标越界、字典缺键。",
+          "type(error).__name__ 取出异常类型的名字，读报错时先看这个名字就知道问题类别。",
+        ],
+        output: "ValueError\nZeroDivisionError\nIndexError\nKeyError",
+      },
+      {
+        title: "readlines 与 seek 回到开头",
+        code: "with open(\"demo.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.writelines([\"第一行\\n\", \"第二行\\n\"])\nwith open(\"demo.txt\", encoding=\"utf-8\") as file:\n    print(file.readlines())\n    file.seek(0)\n    print(file.readline().strip())",
+        explanation: [
+          "writelines 按顺序写入列表里的字符串，换行要自己写在字符串里。",
+          "readlines 把各行读成列表，行末的换行符保留，所以显示成 \\n。",
+          "读完后位置已在末尾，seek(0) 回到开头才能再读到第一行。",
+        ],
+        output: "['第一行\\n', '第二行\\n']\n第一行",
       },
     ],
     topics: [
@@ -663,6 +991,7 @@ function createFigures(blocks, item, label) {
 }
 
 function createSourceLink(item) {
+  if (!item.original) return document.createDocumentFragment();
   const link = makeElement("a", "source-link", `查看原题 PDF · 第 ${item.question[0]?.page || "—"} 页`);
   link.href = item.original;
   link.target = "_blank";
@@ -911,7 +1240,7 @@ function renderCourseMap() {
   const continueButton = makeElement(
     "button",
     "primary course-continue",
-    nextModule ? `从第 ${String(courseModules.indexOf(nextModule) + 1).padStart(2, "0")} 章继续：${nextModule.title}` : "8 章已完成，可选择任一章节复习",
+    nextModule ? `从第 ${String(courseModules.indexOf(nextModule) + 1).padStart(2, "0")} 章继续：${nextModule.title}` : `${courseModules.length} 章已完成，可选择任一章节复习`,
   );
   continueButton.type = "button";
   if (nextModule) continueButton.addEventListener("click", () => openModule(nextModule));
@@ -934,7 +1263,9 @@ function renderCourseMap() {
       makeElement("span", "module-index", `MODULE ${String(index + 1).padStart(2, "0")}`),
       makeElement("strong", "", module.title),
       makeElement("p", "", module.summary),
-      makeElement("span", "module-count", `${module.topics.length} 个选择题考点 · ${choiceCount} 道选择题 · ${programCount} 道程序题`),
+      makeElement("span", "module-count", choiceCount || programCount
+        ? `${module.topics.length} 个选择题考点 · ${choiceCount} 道选择题 · ${programCount} 道程序题`
+        : "基础知识 · 暂无配套题目"),
       makeElement("span", `module-status${completedModules.has(module.id) ? " is-complete" : ""}`, status),
     );
     card.addEventListener("click", () => openModule(module));
@@ -1038,33 +1369,47 @@ function renderLesson() {
   });
   lesson.push(createLessonSection("看一个例子", example));
 
-  const topics = makeElement("div", "lesson-topics");
-  for (const topic of module.topics) {
-    const count = banks.choice.filter(item => item.topic === topic).length;
-    const button = makeElement("button", "lesson-topic", `${topic} · ${count} 题`);
-    button.type = "button";
-    button.addEventListener("click", () => openTopicPractice(topic));
-    topics.append(button);
+  if (module.topics.length) {
+    const topics = makeElement("div", "lesson-topics");
+    for (const topic of module.topics) {
+      const count = banks.choice.filter(item => item.topic === topic).length;
+      const button = makeElement("button", "lesson-topic", `${topic} · ${count} 题`);
+      button.type = "button";
+      button.addEventListener("click", () => openTopicPractice(topic));
+      topics.append(button);
+    }
+    lesson.push(createLessonSection("本章关联选择题考点", topics));
   }
-  lesson.push(createLessonSection("本章关联选择题考点", topics));
 
-  const programTopics = makeElement("div", "lesson-topics");
-  for (const topic of new Set(relatedPrograms.map(item => item.topic))) {
-    const count = relatedPrograms.filter(item => item.topic === topic).length;
-    const button = makeElement("button", "lesson-topic", `${topic} · ${count} 题`);
-    button.type = "button";
-    button.addEventListener("click", () => openProgramTopicPractice(topic));
-    programTopics.append(button);
+  if (relatedPrograms.length) {
+    const programTopics = makeElement("div", "lesson-topics");
+    for (const topic of new Set(relatedPrograms.map(item => item.topic))) {
+      const count = relatedPrograms.filter(item => item.topic === topic).length;
+      const button = makeElement("button", "lesson-topic", `${topic} · ${count} 题`);
+      button.type = "button";
+      button.addEventListener("click", () => openProgramTopicPractice(topic));
+      programTopics.append(button);
+    }
+    lesson.push(createLessonSection(`本章关联程序题考点 · ${relatedPrograms.length} 题`, programTopics));
   }
-  lesson.push(createLessonSection(`本章关联程序题考点 · ${relatedPrograms.length} 题`, programTopics));
+
+  if (!relatedQuestions.length && !relatedPrograms.length) {
+    lesson.push(makeElement("p", "scope-note", "本章讲的是代码的书写约定，题库里没有对应题目。把规则和示例读懂，再进入下一章。"));
+  }
 
   const actions = makeElement("div", "lesson-actions");
-  const practice = makeElement("button", "primary", `练本章选择题 · ${relatedQuestions.length} 题`);
-  practice.type = "button";
-  practice.addEventListener("click", () => openModulePractice(module));
-  const programs = makeElement("button", "", `练本章程序题 · ${relatedPrograms.length} 题`);
-  programs.type = "button";
-  programs.addEventListener("click", () => openModuleProgramPractice(module));
+  if (relatedQuestions.length) {
+    const practice = makeElement("button", "primary", `练本章选择题 · ${relatedQuestions.length} 题`);
+    practice.type = "button";
+    practice.addEventListener("click", () => openModulePractice(module));
+    actions.append(practice);
+  }
+  if (relatedPrograms.length) {
+    const programs = makeElement("button", "", `练本章程序题 · ${relatedPrograms.length} 题`);
+    programs.type = "button";
+    programs.addEventListener("click", () => openModuleProgramPractice(module));
+    actions.append(programs);
+  }
   const allPrograms = makeElement("button", "", "打开完整程序题库");
   allPrograms.type = "button";
   allPrograms.addEventListener("click", openProgramPractice);
@@ -1078,7 +1423,7 @@ function renderLesson() {
     saveCompletedModules();
     renderCourse();
   });
-  actions.append(practice, programs, allPrograms, completionButton);
+  actions.append(allPrograms, completionButton);
   lesson.push(actions);
 
   const navigation = makeElement("div", "lesson-actions chapter-navigation");
