@@ -196,6 +196,67 @@ main {
   font-size: .9rem;
 }
 
+.learning-aid {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.learning-aid summary {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent-dark);
+  list-style-position: inside;
+}
+
+.learning-aid summary:hover {
+  color: var(--accent);
+}
+
+.learning-aid-body {
+  padding: 4px 18px 16px;
+  border-top: 1px solid var(--line);
+}
+
+.learning-aid-body h3 {
+  margin: 16px 0 8px;
+  font-size: 1.05rem;
+  color: var(--accent-dark);
+}
+
+.learning-aid-body h3:first-child {
+  margin-top: 14px;
+}
+
+.term-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 4px 18px;
+  margin: 0;
+  padding: 0 0 0 20px;
+  color: var(--ink);
+}
+
+.term-list li {
+  font-size: .92rem;
+}
+
+.term-list strong {
+  color: var(--accent-dark);
+}
+
+.learning-aid-body p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.learning-aid-body a {
+  color: var(--accent);
+}
+
 .course-progress {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 170px auto;

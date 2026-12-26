@@ -18,6 +18,9 @@ const courseModules = [
       "Python 区分大小写。Name 和 name 是两个不同的名字；True、False、None 首字母必须大写，写成 true 会报 NameError。",
       "所有符号都要用英文半角。中文括号（）、中文引号“”、中文逗号，以及全角空格都会导致 SyntaxError，这是初学阶段最常见的报错来源。",
       "把代码存成 hello.py，在终端执行 python hello.py 就能运行。直接输入 python 进入的是交互式环境，输入一行立刻执行一行，适合试小片段；完整程序要写成文件再运行。",
+      "首次使用先装 Python：到 python.org 下载安装包，Windows 安装时务必勾选「Add Python to PATH」，否则命令行里输入 python 会提示「不是内部或外部命令」。Mac 自带的 python 版本较旧，建议同样从官网安装新版。",
+      "装完要验证：打开命令行（Windows 按 Win+R 输入 cmd，Mac 打开「终端」），输入 python --version 或 python -V，能打印出版本号就说明装好了；进入 python 后出现 >>> 提示符就是交互式环境。",
+      "写代码可以用 Python 自带的 IDLE（菜单里搜索即可），也可以装 PyCharm、VS Code 等编辑器。IDLE 里 File → New File 新建脚本，写完按 F5 运行；编辑器和 Python 本身是两个东西，别把「打开编辑器」当成「运行程序」。",
       "报错信息从下往上读：最后一行是错误类型和原因，上面的 File ... line N 指出出错位置。SyntaxError 是写法不合法，IndentationError 是缩进不对，NameError 是用了没定义过的名字。",
     ],
     example: {
@@ -327,8 +330,13 @@ const courseModules = [
       },
       {
         title: "随机整数的边界",
-        code: "import random\nrandom.seed(7)\nnumber = random.randrange(1, 7)  # 可能是 1 到 6",
-        output: "randrange(1, 7) 不会生成 7。",
+        code: "import random\nrandom.seed(7)\nprint(random.randrange(1, 7))\nprint(random.randint(1, 7))",
+        explanation: [
+          "random.seed(7) 固定随机种子，每次运行结果都一样，方便对照。",
+          "randrange(1, 7) 取 1 到 6，不含结束值 7，规则和 range 一致。",
+          "randint(1, 7) 取 1 到 7，两端都包含——这是最容易记混的地方。",
+        ],
+        output: "3\n2",
       },
       {
         title: "素数判断与最大公约数",
@@ -740,6 +748,100 @@ const courseModules = [
       "文件读写接口与读写位置",
     ],
     programNumbers: ["893", "919", "921", "957", "958"],
+  },
+  {
+    id: "oop",
+    title: "面向对象编程",
+    summary: "用类和对象把数据和操作组织在一起，掌握继承与封装。",
+    objective: "能读懂并编写带类的程序，理解对象、属性、方法与继承的含义。",
+    rules: [
+      "面向对象是一种把数据和对数据的操作打包在一起的写法。类（class）是模板，用 class 关键字定义；对象（也叫实例）是照着模板造出来的具体个体，例如 class Dog 定义狗的蓝图，dog = Dog() 造出一只具体的狗。",
+      "类名通常用大写字母开头的驼峰式，例如 Student、MyClass；变量和方法名用小写加下划线，例如 total_score、get_name。",
+      "__init__ 是初始化方法，在创建对象时自动调用，用来给对象设置初始数据。它的第一个参数固定叫 self，指向正在创建的那个对象；self.name = name 就是把传入的 name 存到这个对象的 name 属性上。",
+      "属性是对象身上的数据，通过 对象名.属性名 访问，例如 student.name。方法是对象身上的函数，通过 对象名.方法名() 调用；定义方法时第一个参数必须写 self，调用时不用手动传 self。",
+      "构造函数是类用来制造对象的入口；在 Python 里就是 __init__。给 __init__ 定义几个参数，创建对象时就要对应传几个值，例如 Student(\"小林\", 18) 对应 def __init__(self, name, age)。",
+      "继承让新类复用已有类的代码：class Dog(Animal) 表示 Dog 继承 Animal，Dog 自动拥有 Animal 的属性和方法。子类可以用 super().__init__(...) 调用父类的初始化方法，也可以重写（覆盖）父类的方法实现自己的行为。",
+      "封装指把数据收在对象内部、通过方法访问，隐藏实现细节。约定以单下划线开头的属性（如 _name）表示\"内部使用，不要直接改\"；两个下划线开头的（如 __password）会触发名字改写，但仍可通过 _类名__password 访问，Python 没有真正意义上的私有。",
+      "类属性和实例属性是两回事：写在 class 体内、方法外面的是类属性，所有实例共享；写在 __init__ 里用 self. 赋值的是实例属性，每个实例各自一份。",
+      "isinstance(对象, 类) 判断一个对象是不是某个类（或其子类）的实例；多态指不同子类对同名方法给出不同实现，调用时统一用 对象.方法() 即可，程序会自动按对象的实际类型选择对应版本。",
+    ],
+    example: {
+      code: 'class Student:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\n    def introduce(self):\n        print("我叫 {}，今年 {} 岁".format(self.name, self.age))\n\nxiaolin = Student("小林", 18)\nxiaolin.introduce()',
+      explanation: [
+        "class Student 定义了一个类；__init__ 在创建对象时执行，把 name 和 age 存成实例属性。",
+        "introduce 是实例方法，第一个参数 self 指向调用它的对象。",
+        "Student(\"小林\", 18) 调用 __init__ 造出对象 xiaolin；xiaolin.introduce() 调用时不用传 self。",
+      ],
+      output: "我叫 小林，今年 18 岁",
+    },
+    additionalExamples: [
+      {
+        title: "类和对象的区别",
+        code: 'class Dog:\n    def bark(self):\n        print("汪汪")\n\na = Dog()\nb = Dog()\nprint(a is b)\na.bark()',
+        explanation: [
+          "Dog 是类，a 和 b 是照着它造出的两个独立对象。",
+          "a is b 判断是不是同一个对象，两次 Dog() 造出不同对象，所以是 False。",
+          "每个对象都能调用类里定义的方法 bark()。",
+        ],
+        output: "False\n汪汪",
+      },
+      {
+        title: "构造函数与属性初始化",
+        code: 'class Rectangle:\n    def __init__(self, w, h):\n        self.width = w\n        self.height = h\n\n    def area(self):\n        return self.width * self.height\n\nrect = Rectangle(3, 5)\nprint(rect.area())',
+        explanation: [
+          "__init__ 接收 w、h 两个参数，存成 width、height 两个实例属性。",
+          "Rectangle(3, 5) 创建对象时传入 3 和 5。",
+          "area() 方法用 self.width 和 self.height 计算面积。",
+        ],
+        output: "15",
+      },
+      {
+        title: "继承与重写方法",
+        code: 'class Animal:\n    def speak(self):\n        return "某种声音"\n\nclass Cat(Animal):\n    def speak(self):\n        return "喵喵"\n\nclass Dog(Animal):\n    def speak(self):\n        return "汪汪"\n\nfor animal in [Cat(), Dog()]:\n    print(animal.speak())',
+        explanation: [
+          "Cat 和 Dog 都继承 Animal，自动拥有 speak 方法。",
+          "两个子类各自重写了 speak，给出不同实现，这就是多态。",
+          "for 循环里统一调用 animal.speak()，程序按实际类型选择对应版本。",
+        ],
+        output: "喵喵\n汪汪",
+      },
+      {
+        title: "用 super 调用父类初始化",
+        code: 'class Person:\n    def __init__(self, name):\n        self.name = name\n\nclass Student(Person):\n    def __init__(self, name, sid):\n        super().__init__(name)\n        self.sid = sid\n\ns = Student("小林", "202601")\nprint(s.name, s.sid)',
+        explanation: [
+          "Student 继承 Person，它的 __init__ 里用 super().__init__(name) 调用父类的初始化，设置 name。",
+          "再单独设置自己的属性 sid。",
+          "这样 s 同时拥有父类设置的 name 和子类新增的 sid。",
+        ],
+        output: "小林 202601",
+      },
+      {
+        title: "类属性与实例属性",
+        code: 'class Counter:\n    total = 0\n\n    def __init__(self):\n        self.own = 1\n\nc1 = Counter()\nc2 = Counter()\nCounter.total = 10\nc1.own = 5\nprint(c2.total, c2.own)',
+        explanation: [
+          "total 是类属性，所有实例共享，所以 c2.total 也是 10。",
+          "own 是在 __init__ 里用 self. 赋值的实例属性，每个实例各自一份，c2.own 仍是初始的 1。",
+        ],
+        output: "10 1",
+      },
+      {
+        title: "isinstance 判断类型",
+        code: 'class Animal:\n    pass\n\nclass Dog(Animal):\n    pass\n\nd = Dog()\nprint(isinstance(d, Dog))\nprint(isinstance(d, Animal))',
+        explanation: [
+          "isinstance(d, Dog) 判断 d 是不是 Dog 的实例。",
+          "由于 Dog 继承 Animal，Dog 的实例也属于 Animal，所以第二个也是 True。",
+        ],
+        output: "True\nTrue",
+      },
+    ],
+    topics: [
+      "类、对象与构造函数",
+      "实例属性与实例方法",
+      "继承、重写与多态",
+      "super() 调用父类",
+      "类属性与实例属性的区别",
+    ],
+    programNumbers: [],
   },
 ];
 const state = {
