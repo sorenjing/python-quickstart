@@ -5,10 +5,66 @@ const banks = {
 };
 const courseModules = [
   {
+    id: "start-here",
+    title: "从这里开始：看懂代码在干什么",
+    summary: "不写代码也能理解的第一课：Python 是什么、程序怎么运行、变量是什么。",
+    objective: "第一次接触代码的人，能理解「程序 = 一行行指令」，并亲手看懂你的第一段 Python。",
+    rules: [
+      "先放下「学语法」的念头。Python 是一门和人说话方式接近的编程语言，你写一行字，电脑就照做一件事，这就是「程序」。学编程不是背规则，而是学会「把一件大事拆成电脑能懂的一步步」。",
+      "一个 Python 程序，就是从上到下按顺序执行的一串指令。每一行 print(...) 都是「把括号里的内容显示到屏幕上」。先记住 print 这个词，它是你和电脑打招呼的第一句话。",
+      "变量就是「给一个值起个名字、存起来，以后用名字来拿」。例如 x = 5 的意思是：把数字 5 放进一个叫 x 的盒子里。之后写 x 就等于写 5。等号 = 在这里是「把右边的值交给左边的名字」，不是数学里的「相等」。",
+      "为什么要用变量？因为有些值会反复用到、或需要先存下来算。age = 18 之后，无论程序里出现多少次 age，电脑都知道它是 18；想改年龄，只改这一行就行。",
+      "print 能显示的不只是文字，还能显示变量的值。print(x) 会打印盒子里装的值；print(\"x\") 带引号，会原样打印字母 x。引号包起来的是「文字本身」，不带引号的 x 是「盒子的名字」——这是初学最容易混的一点。",
+      "你现在不需要立刻会写代码。这一章的每一段例子，重点都是「看懂它在干什么、结果为什么是这样」。看懂，比会写更重要，也更靠前。",
+    ],
+    example: {
+      code: 'print("你好，Python！")\nprint("我是你的第一个程序")\n\nscore = 90\nprint("我的成绩是：", score)',
+      explanation: [
+        "前两行 print 把引号里的文字原样显示出来，每执行一行就换一行。",
+        "score = 90 造了一个叫 score 的盒子，把 90 放进去。",
+        "最后一行 print 先显示文字「我的成绩是：」，再显示盒子里装的值 90。",
+        "注意：带引号的是文字，score 不带引号，所以显示的是它的值 90 而不是字母 score。",
+      ],
+      output: "你好，Python！\n我是你的第一个程序\n我的成绩是： 90",
+    },
+    additionalExamples: [
+      {
+        title: "程序就是按顺序执行",
+        code: 'print("第一步")\nprint("第二步")\nprint("第三步")',
+        explanation: [
+          "程序从上往下，一行接一行执行，先打印第一步，再第二步、第三步。",
+          "顺序很重要：把顺序换掉，结果就会不同。",
+        ],
+        output: "第一步\n第二步\n第三步",
+      },
+      {
+        title: "变量：盒子里的值可以换",
+        code: 'age = 18\nprint(age)\nage = 20\nprint(age)',
+        explanation: [
+          "第一次 age = 18，把 18 放进盒子，print(age) 显示 18。",
+          "第二次 age = 20，盒子里的值被换成了 20，再打印就变成 20。",
+          "同一个名字，后来的赋值会覆盖之前的。",
+        ],
+        output: "18\n20",
+      },
+      {
+        title: "带引号和不带引号的区别",
+        code: 'x = 5\nprint(x)\nprint("x")',
+        explanation: [
+          "print(x) 里 x 不带引号，是盒子的名字，所以打印盒子里装的值 5。",
+          "print(\"x\") 里 x 被引号包住，是文字本身，所以原样打印字母 x。",
+        ],
+        output: "5\nx",
+      },
+    ],
+    topics: [],
+    programNumbers: [],
+  },
+  {
     id: "syntax",
     title: "代码的书写规则",
-    summary: "先看懂代码是怎么写的：冒号、缩进、引号和续行。",
-    objective: "能照着写出格式正确的 Python 代码，并看懂最常见的格式报错。",
+    summary: "写完第一段代码后，再回来搞懂格式规则：冒号、缩进、引号和续行。",
+    objective: "能照着写出格式正确的 Python 代码，并看懂最常见的格式报错；报错时回来查这一章即可。",
     rules: [
       "Python 用冒号 : 开启一个代码块。if、for、while、def、with 这些行的末尾都要写英文冒号，下一行开始缩进的内容才属于它。",
       "缩进就是行首的空格，用来表示归属关系，不是排版美化。同一块的缩进必须一致，通常用 4 个空格；缩进错了会直接报 IndentationError，或者让语句落进错误的块里。",
@@ -1325,7 +1381,7 @@ function openProgramPractice() {
 }
 
 function renderCourseMap() {
-  const root = makeElement("div", "map-root", "Python 期末考纲");
+  const root = makeElement("div", "map-root", "Python 从零到学会");
   const grid = makeElement("div", "module-grid");
   const completedCount = completedModules.size;
   const nextModule = courseModules.find(module => !completedModules.has(module.id));
