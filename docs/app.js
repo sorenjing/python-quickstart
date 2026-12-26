@@ -134,25 +134,42 @@ const courseModules = [
     title: "基础与输入输出",
     summary: "认识 Python 程序、变量、输入和输出。",
     objective: "能读写简单脚本，获取输入并按要求输出结果。",
+    intro: [
+      "上一章你已经能看懂 print 和变量了。这一章要解决一个更实际的问题：让程序「先问你要什么，再算出结果」。比如做一个「年龄 +1 计算器」，你告诉它年龄，它告诉你明年几岁。",
+      "这背后需要三样东西：把数据存进变量（记住），用 input() 把键盘输入读进来（接收），再用 print 把结果打出来（输出）。这就是几乎每个程序都离不开的「输入 → 处理 → 输出」三步。",
+      "读完这一章，你就能写出人生第一个「有输入、有计算、有输出」的完整小程序。",
+    ],
     rules: [
       ".py 是 Python 程序文件的常见后缀。程序通常从上往下执行；变量就是给一个值起名字，例如 age = 18，不需要先声明它是什么类型。",
-      "注释是给人看的说明文字，单行注释从 # 开始。变量名（标识符）不能以数字开头；if、for 等关键字是 Python 保留的词，不能拿来当变量名。",
-      "input() 读入的是文字（字符串），例如输入 18 得到的是 \"18\"；要拿它做整数加法，先用 int() 转换，需要小数时用 float()。",
-      "一个等号 = 是赋值，把右边的值交给左边的名字；两个等号 == 才是比较是否相等。age = 18 是设定年龄，age == 18 是判断年龄是不是 18。",
+      "先分清两个长得像的符号：一个等号 = 是「赋值」，把右边的值交给左边的名字；两个等号 == 才是「比较是否相等」。age = 18 是「把 18 放进 age」，age == 18 是「问：age 是不是等于 18」。混淆这两个是初学第一大坑。",
+      "input() 读键盘输入，但读进来的一定是「文字」（字符串）。你输入 18，程序拿到的是 \"18\"，是个文字，不是数字 18，不能直接做加法。要算数，先用 int() 转成整数（有小数用 float()）。",
+      "注释是给人看的说明文字，单行注释从 # 开始，电脑会忽略它。变量名（标识符）不能以数字开头，例如 2x 不合法；if、for 等关键字是 Python 保留的词，不能拿来当变量名。",
       "print() 把内容显示出来，默认在末尾补一个换行，所以连续两次 print 会显示成两行。end=\"\" 可以去掉这个换行，sep 决定多个内容之间用什么隔开，默认是空格。",
-      "format() 里的 {} 是待填入内容的空位；空格和标点也会原样输出。",
-      "eval() 会把输入内容当作 Python 表达式来执行；不要用它处理不可信的输入，普通数字转换优先使用 int() 或 float()。",
+      "format() 里的 {} 是待填入内容的空位，例如 \"我叫{}\".format(name) 会把 name 的值填进 {} 里；空格和标点会原样输出。",
+      "eval() 会把输入内容当作 Python 表达式来执行，有安全风险；不要用它处理不可信输入，普通数字转换优先用 int() 或 float()。",
     ],
     example: {
       code: 'name = input()\nage = int(input())\nprint("{} 明年 {} 岁".format(name, age + 1))',
       input: "小林\n18",
       explanation: [
-        "input() 读入的内容是字符串；int() 把年龄转换成整数，才能进行加法。",
-        "age + 1 先算出下一年的年龄，format() 再把姓名和年龄放入两个占位符。",
+        "第一行 input() 读入姓名，得到字符串 \"小林\"，存进变量 name。",
+        "第二行 input() 读入 \"18\"，但它是字符串；用 int() 转成整数 18 后，才能做加法。",
+        "age + 1 先算出 19，format() 再把姓名和 19 填进两个占位符 {}。",
       ],
       output: "小林 明年 19 岁",
     },
     additionalExamples: [
+      {
+        title: "input 读进来的是文字，不是数字",
+        code: 'number = input()\nprint(number + number)\nprint(int(number) + int(number))',
+        input: "18",
+        explanation: [
+          "number 里装的是字符串 \"18\"，不是数字 18。",
+          "两个字符串相加是「拼接」，所以 \"18\" + \"18\" 得到 \"1818\"，而不是 36。",
+          "用 int() 转成整数后再相加，才得到 36。",
+        ],
+        output: "1818\n36",
+      },
       {
         title: "格式化小数位",
         code: 'price = 12.5\nprint("价格：{:.2f}".format(price))',
@@ -1515,6 +1532,13 @@ function renderLesson() {
     makeElement("p", "lesson-study-method", "学习顺序：先读要点，再推演示例，接着完成选择题和程序题，最后标记本章完成。"),
   );
   lesson.push(heading);
+
+  if (module.intro) {
+    const intro = makeElement("div", "lesson-intro");
+    intro.append(makeElement("h3", "", "为什么学这个"));
+    for (const paragraph of module.intro) intro.append(makeElement("p", "", paragraph));
+    lesson.push(intro);
+  }
 
   const rules = makeElement("ul", "lesson-rules");
   for (const rule of module.rules) rules.append(makeElement("li", "", rule));
