@@ -1059,6 +1059,20 @@ summary {
   font-size: .85rem;
 }
 
+.footer-links {
+  margin-top: 8px;
+}
+
+.footer-links a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  text-decoration: underline;
+}
+
 @media (max-width: 900px) {
   .header-inner,
   .site-nav-inner,
