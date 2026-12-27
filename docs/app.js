@@ -19,6 +19,13 @@ const courseModules = [
     ],
     example: {
       code: 'print("你好，Python！")\nprint("我是你的第一个程序")\n\nscore = 90\nprint("我的成绩是：", score)',
+      symbols: [
+        { token: "print", note: "一个固定的词，意思是「打印到屏幕上」。Python 规定好了一些这样的词，你写它，电脑就照做。" },
+        { token: "( )", note: "英文圆括号，紧跟在 print 后面。它告诉 Python：括号里装的是要打印的内容。括号必须是英文的，中文括号（）电脑不认，会直接报错。" },
+        { token: '"你好，Python！"', note: "引号必须是英文的；引号里面的内容随便你写，中文标点（，！）也完全没问题——因为引号里的东西是「要显示的文字」，不是代码。" },
+        { token: "score = 90", note: "等号在代码里不是「相等」，而是「把右边的值交给左边的名字」。所以这一行的意思是：把 90 存进叫 score 的盒子里。赋值永远是从右往左。" },
+        { token: '"我的成绩是：", score', note: "print 括号里用英文逗号隔开多个内容：前面带引号的是文字原样显示，后面不带引号的 score 是盒子名字，会显示它装的值。中间自动补一个空格。" },
+      ],
       explanation: [
         "前两行 print 把引号里的文字原样显示出来，每执行一行就换一行。",
         "score = 90 造了一个叫 score 的盒子，把 90 放进去。",
@@ -50,11 +57,31 @@ const courseModules = [
       {
         title: "带引号和不带引号的区别",
         code: 'x = 5\nprint(x)\nprint("x")',
+        symbols: [
+          { token: "print(x)", note: "x 外面没有引号，所以它是「盒子的名字」，电脑会去盒子里取值来打印 → 得到 5。" },
+          { token: 'print("x")', note: "x 被英文引号包住了，引号里的东西一律当成「文字本身」，电脑不会去查盒子 → 原样打印字母 x。" },
+          { token: "引号 = 文字开关", note: "记住这条：带引号 → 显示文字本身；不带引号 → 显示变量里装的值。整门 Python 都在反复用这个区分。" },
+        ],
         explanation: [
           "print(x) 里 x 不带引号，是盒子的名字，所以打印盒子里装的值 5。",
           "print(\"x\") 里 x 被引号包住，是文字本身，所以原样打印字母 x。",
         ],
         output: "5\nx",
+      },
+      {
+        title: "赋值永远从右往左（常考的选择题）",
+        code: "a = 1\nb = 2\na = b\nprint(a, b)",
+        symbols: [
+          { token: "a = b", note: "别按数学习惯读成「a 等于 b」。代码里的等号是「把右边交给左边」：右边是 b，b 里装的是 2，所以是把 2 交给 a。" },
+          { token: "a 变成 2，b 还是 2", note: "赋值的方向是单向的：右边把值复制一份给左边，右边自己不会变。所以 a 和 b 现在都是 2。" },
+          { token: "print(a, b)", note: "两个变量用英文逗号隔开，中间自动补一个空格 → 显示「2 2」。" },
+        ],
+        explanation: [
+          "前两行分别把 1 和 2 放进 a 和 b。",
+          "a = b 是把 b 的值（2）交给 a，所以 a 变成了 2；b 自己不受影响，还是 2。",
+          "这类题的关键就是一句话：赋值从等号右边流向左边，右边不会被改动。",
+        ],
+        output: "2 2",
       },
     ],
     topics: [],
@@ -72,7 +99,8 @@ const courseModules = [
       "一般一行写一条语句，行尾不需要分号。要把长语句拆成几行，可以在行尾加反斜杠 \\ 显式续行；如果内容本来就在 () [] {} 里面，直接换行即可，这叫隐式续行，更推荐。",
       "字符串用单引号或双引号都行，两者等价。字符串里要放引号时，外层用另一种引号，例如 \"他说：'你好'\"。三引号 ''' 或 \"\"\" 包起来的是可以跨行的字符串，它不是注释。",
       "Python 区分大小写。Name 和 name 是两个不同的名字；True、False、None 首字母必须大写，写成 true 会报 NameError。",
-      "所有符号都要用英文半角。中文括号（）、中文引号“”、中文逗号，以及全角空格都会导致 SyntaxError，这是初学阶段最常见的报错来源。",
+      "所有「代码符号」都要用英文半角：括号 ( )、引号 \" \"、逗号 ,、冒号 :、等号 =、花括号 { }，写成中文的会直接报 SyntaxError。这是初学阶段最常见的报错来源。",
+      "但要分清「代码符号」和「文字内容」：引号包起来的部分是文字，里面随便你写中文标点和汉字。例如 print(\"欢迎你，{}同学！\") 里，括号和引号是英文的（代码符号），而 ，和 ！ 是中文的（文字内容），完全合法。判断方法很简单：能参与代码结构的符号必须英文，纯粹给人看的文字随便。",
       "把代码存成 hello.py，在终端执行 python hello.py 就能运行。直接输入 python 进入的是交互式环境，输入一行立刻执行一行，适合试小片段；完整程序要写成文件再运行。",
       "首次使用先装 Python：到 python.org 下载安装包，Windows 安装时务必勾选「Add Python to PATH」，否则命令行里输入 python 会提示「不是内部或外部命令」。Mac 自带的 python 版本较旧，建议同样从官网安装新版。",
       "装完要验证：打开命令行（Windows 按 Win+R 输入 cmd，Mac 打开「终端」），输入 python --version 或 python -V，能打印出版本号就说明装好了；进入 python 后出现 >>> 提示符就是交互式环境。",
@@ -81,6 +109,12 @@ const courseModules = [
     ],
     example: {
       code: 'score = 72\nif score >= 60:\n    print("及格")\n    print("继续加油")\nprint("判定结束")',
+      symbols: [
+        { token: ":", note: "英文冒号，写在 if 这一行的末尾，意思是「下面这些缩进的行都归我管」。if、for、while、def 行末都要写它，漏了会报 SyntaxError。" },
+        { token: "    （行首 4 个空格）", note: "缩进不是排版美化，而是「归属标记」。前面有空格的两行归 if 管，条件成立才执行；最后一行没有空格，不归 if 管，永远执行。" },
+        { token: ">=", note: "英文符号，意思是「大于等于」。写成中文的 ≥ 电脑不认。" },
+        { token: '"及格"', note: "引号是英文的，里面的中文随便写——引号里的东西是给人看的文字，不是代码符号。" },
+      ],
       explanation: [
         "if 行末尾的冒号开启一个代码块，后面两行都缩进 4 个空格，因此都属于这个分支。",
         "最后一行没有缩进，不属于 if，无论条件是否成立都会执行。",
@@ -151,6 +185,13 @@ const courseModules = [
     example: {
       code: 'name = input()\nage = int(input())\nprint("{} 明年 {} 岁".format(name, age + 1))',
       input: "小林\n18",
+      symbols: [
+        { token: "input()", note: "括号里什么都不写，表示「停下来等你在键盘上敲一行字」。括号必须是英文的。注意它读进来的永远是文字（字符串），不管你敲的是数字还是字母。" },
+        { token: "name = input()", note: "先执行右边的 input() 拿到你敲的内容，再交给左边的 name 存起来。赋值永远从右往左读。" },
+        { token: "int(input())", note: "两层括号套着：先算里面那层 input() 读进文字 \"18\"，再交给外面那层 int() 转成数字 18。不转的话，后面 age + 1 会变成把文字接起来，变成 \"181\"。" },
+        { token: '"{} 明年 {} 岁"', note: "引号必须是英文的，但引号里面的中文标点、汉字随便写。{} 也必须写英文——它是「占位符号」，意思是「这里留个空，等会儿用值填进来」。" },
+        { token: ".format(name, age + 1)", note: "format 意思是「按格式填进去」。括号里按顺序列出要填的值：第一个 {} 填 name，第二个 {} 填 age + 1 算出的结果。写成 .format 谁，就是把谁插进 {}。" },
+      ],
       explanation: [
         "第一行 input() 读入姓名，得到字符串 \"小林\"，存进变量 name。",
         "第二行 input() 读入 \"18\"，但它是字符串；用 int() 转成整数 18 后，才能做加法。",
@@ -173,11 +214,52 @@ const courseModules = [
       {
         title: "格式化小数位",
         code: 'price = 12.5\nprint("价格：{:.2f}".format(price))',
+        symbols: [
+          { token: "{:.2f}", note: "拆成两半看：冒号左边是「要填谁」（留空表示按顺序填），冒号右边是「按什么格式」。.2f 的意思是「保留 2 位小数的浮点数」，写 .3f 就是 3 位。" },
+          { token: "冒号 :", note: "这里冒号是「规定格式」的分隔符，它前面是变量，后面是格式要求。冒号必须是英文的。" },
+        ],
         output: "价格：12.50",
+      },
+      {
+        title: "f-string：引号前面加个 f",
+        code: 'area = 3.14159\nprint("{area}")\nprint(f"{area}")\nprint(f"{area:.2f}")',
+        symbols: [
+          { token: 'print("{area}")', note: "引号前面没有 f，Python 就把引号里的东西全当文字，{} 也不例外 → 原样打印出 {area} 这五个字符。" },
+          { token: 'f"{area}"', note: "引号前面加个 f（format 的意思），等于告诉 Python：「引号里遇到 {}，先去算一下里面装的是谁，再把结果打印出来」→ 得到 3.14159。" },
+          { token: "{ }", note: "{} 是「占位符号」，表示这里要换成变量的值。你可以把它想成数学式里的 x：x 是小明，式子就变成「小明」；{} 里的 area 是 3.14159，打印出来就换成 3.14159。记住：{} 必须写英文。" },
+          { token: "{area:.2f}", note: "把 {} 里的内容拆成两半：area 是「要填的变量」，冒号后面的 .2f 是「保留两位小数」。连起来读就是「area : 按 .2f 这个格式」。" },
+        ],
+        explanation: [
+          "第一行没有 f，所以 {area} 被当成普通文字原样打印。",
+          "第二行加了 f，Python 先去取 area 的值，再把结果放进去打印。",
+          "第三行在 f 的基础上又加了 :.2f，规定保留两位小数。",
+        ],
+        output: "{area}\n3.14159\n3.14",
+      },
+      {
+        title: "eval(input())：让输入的算式真的被算出来",
+        code: "a = eval(input())\nprint(a)\nprint(a * 2)",
+        input: "2*3",
+        symbols: [
+          { token: "input()", note: "你从键盘敲 2*3，电脑分不清这是「算式」还是「一句话」，一律当成文字存起来，得到的是 \"2*3\" 这四个字符。" },
+          { token: "eval(...)", note: "eval 的作用是「把这段文字当代码算一遍」。所以 eval(\"2*3\") 会真的算出 6。注意 eval 能执行任意代码，只对信得过的输入用。" },
+          { token: "eval(input())", note: "两层套着：先算里面的 input() 读进文字，再交给外面的 eval 把它当算式算出来。顺序永远是「从里往外」。" },
+          { token: "a = eval(input())", note: "先执行右边的 eval(input()) 得到 6，再把 6 交给左边的 a 存起来。赋值永远从右往左。" },
+        ],
+        explanation: [
+          "敲进 2*3，input() 拿到的其实是文字 \"2*3\"，直接打印只会显示 2*3，不会算。",
+          "外面套一层 eval，Python 就把这段文字当算式算一遍，得到数字 6，存进 a。",
+          "之后 a 已经是数字，可以正常做乘法，a * 2 得到 12。",
+        ],
+        output: "6\n12",
       },
       {
         title: "赋值与比较不是一回事",
         code: "age = 18\nprint(age == 18)\nprint(age == 20)",
+        symbols: [
+          { token: "=（一个等号）", note: "赋值：把右边的值交给左边的名字。age = 18 是「把 18 放进 age」。" },
+          { token: "==（两个等号）", note: "比较：问「左右两边相等吗」，答案是 True 或 False。age == 18 是「age 是不是等于 18」。" },
+        ],
         explanation: [
           "第一行把 18 交给名字 age，这是赋值。",
           "后面两行用 == 判断相等，结果分别是 True 和 False。",
@@ -1503,6 +1585,17 @@ function appendLessonExample(container, example, title) {
   }
   container.append(makeElement("p", "example-caption", "示例代码"));
   container.append(makeElement("pre", "lesson-code", example.code));
+  if (example.symbols?.length) {
+    container.append(makeElement("p", "example-caption", "逐个符号看"));
+    const symbols = makeElement("dl", "example-symbols");
+    for (const item of example.symbols) {
+      symbols.append(
+        makeElement("dt", "", item.token),
+        makeElement("dd", "", item.note),
+      );
+    }
+    container.append(symbols);
+  }
   if (example.explanation?.length) {
     container.append(makeElement("p", "example-caption", "逐步理解"));
     const explanation = makeElement("ol", "example-explanation");
